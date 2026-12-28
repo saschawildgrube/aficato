@@ -15,7 +15,7 @@
 	$arrayConfig['protocols'] = array('http','https');
 	$arrayConfig['tests_url'] = 'http://'.GetRootURL().'quality/testsite/testhub/';
 	$arrayConfig['webservices'] = GetWebservicesDirectory();
-	$arrayConfig['accesscodes'] = array('1');	
+	$arrayConfig['access'] = array('public');	
 	$arrayConfig['exclude']['assemblies'] = array('wdk');
 	
 	$arrayConfig['database_support'] = false; 
