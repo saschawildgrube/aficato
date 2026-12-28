@@ -6,19 +6,17 @@
 		if ($bUseShell == true)
 		{
 			require_once(GetWDKDir().'wdk_shell.inc');
-			$arrayResult = array();
-			$bResultSE = ShellExecute(
-				'[ -f "'.$strFilePath.'" ]',
-				array(),
-				array(),
-				'',
-				$arrayResult
-				);
-			if ($bResultSE == false)
+			$arrayResult = ShellExecute(
+				array
+				(
+					"command" => '[ -f "'.$strFilePath.'" ]'
+				)
+			);
+			if ($arrayResult === false)
 			{
 				return IsFile($strFilePath,false);	
 			}
-			if ($arrayResult['return'] == 0)
+			if (ArrayGetValue($arrayResult,'return') == 0)
 			{
 				return true;	
 			}
@@ -75,19 +73,36 @@
 	{
 		if (!IsFile($strFilePath,$bUseShell))
 		{
-			return true;
+			if ($bUseShell == true)
+			{
+				return true;
+			}
+
+			// Also remove symlinks and special files such as Unix sockets.
+			$ea = new CErrorAmnesty();
+			$ea->Start();
+			$strFileType = filetype($strFilePath);
+			$ea->End();
+
+			if ($strFileType === false)
+			{
+				return true;
+			}
+			if ($strFileType == 'dir')
+			{
+				return true;
+			}
 		}
 		if ($bUseShell == true)
 		{
 			require_once(GetWDKDir().'wdk_shell.inc');
-			$arrayResult = array();
-			$bResultSE = ShellExecute(
-				'rm '.$strFilePath,
-				array(),
-				array(),
-				'',
-				$arrayResult
-				);
+			$arrayResult = ShellExecute(
+				array
+				(
+					"command" => 'rm '.$strFilePath
+				)
+			);
+			$bResultSE = ($arrayResult !== false);
 			if ($bResultSE == false)
 			{
 				return DeleteFile($strFilePath,false);	
@@ -99,11 +114,11 @@
 		}
 		else
 		{
-			unlink($strFilePath);
-			if (!IsFile($strFilePath))
-			{
-				return true;
-			}
+			$ea = new CErrorAmnesty();
+			$ea->Start();
+			$bResult = unlink($strFilePath);
+			$ea->End();
+			return $bResult;
 		}
 		return false;	
 	}
@@ -284,13 +299,13 @@
 		}
 
 		require_once("wdk_shell.inc");
-		$arrayResult = array();
-		ShellExecute(
-			"stat",
-			array("--format=%s",$strFilePath),
-			array(),
-			"",
-			$arrayResult);
+		$arrayResult = ShellExecute(
+			array
+			(
+				"command" => "stat",
+				"params" => array("--format=%s",$strFilePath)
+			)
+		);
 		$strStdOut = ArrayGetValue($arrayResult,"stdout");
 		return floatval($strStdOut);
 	}

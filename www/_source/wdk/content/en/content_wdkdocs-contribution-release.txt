@@ -1,6 +1,7 @@
 ={WDK} Release Checklist=
 * Search for "TODO" in the source code, fix all open issues
 * Execute all automated tests
+* Perform Security Audit
 * Test release candidate with selected websites
 * Test website scaffolder: "Basic"
 * Test website scaffolder: "Dynamic"
@@ -11,10 +12,8 @@
 * Update version information in wdk.inc and add the baseline date
 * Update system requirements (versions) in wdk_website.inc (search for "WDK_SYSTEMREQUIREMENT_")
 * Test the updated version information in your lab environment
-* Zip the wdk folder and archive the zip file in the baseline folder 
 * Commit and sync GitHub repository
-* Create a Tag named like the version
-* Create a Release named like the version
+* Create a Release and a Tag named like the version
 * Publish {WDK} on websitedevkit.com
 * Publish {WDK} on steelphp.com
 * Post on [https://www.linkedin.com linkedin.com]

@@ -7,7 +7,7 @@
 		function OnInit()
 		{
 			$bResult = parent::OnInit();
-			$this->GetWebsite()->ActivateFontAwesome4();
+			$this->GetWebsite()->ActivateFontAwesome5();
 			$this->GetWebsite()->AddJavaScript('wdk');
 			$this->GetWebsite()->AddJavaScript('wdk-progressindicator-activate');
 			$this->GetWebsite()->AddJavaScript('wdk-progressindicatordownload-activate');
